@@ -1,0 +1,33 @@
+guenstigste_zeit:
+  fields:
+    dauer_minuten:
+      required: true
+      selector:
+        number: {min: 1, max: 1440, mode: box, unit_of_measurement: min}
+    kwh:
+      selector:
+        number: {min: 0, max: 100, step: 0.01, mode: box, unit_of_measurement: kWh}
+    fruehestens:
+      selector:
+        datetime:
+    spaetestens:
+      selector:
+        datetime:
+stand_uebernehmen:
+  fields:
+    haus_kwh: &kwh
+      selector:
+        number: {min: 0, max: 1000000, step: any, mode: box, unit_of_measurement: kWh}
+    netz_kwh: *kwh
+    netz_eur: &eur
+      selector:
+        number: {min: 0, max: 1000000, step: any, mode: box, unit_of_measurement: €}
+    akku_kwh: *kwh
+    akku_eur: *eur
+    geraete:
+      selector:
+        object:
+    zum_monat:
+      default: false
+      selector:
+        boolean:

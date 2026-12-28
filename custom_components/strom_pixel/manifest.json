@@ -1,0 +1,18 @@
+{
+  "domain": "strom_pixel",
+  "name": "Strom Pixel",
+  "after_dependencies": [
+    "tibber"
+  ],
+  "codeowners": [
+    "@xYzMeRLiNxYz"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/xYzMeRLiNxYz/Strom-Pixel",
+  "integration_type": "hub",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/xYzMeRLiNxYz/Strom-Pixel/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

@@ -1,0 +1,234 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Strom Pixel",
+        "description": "Geräte kommen danach über „Gerät hinzufügen“.",
+        "data": {
+          "preis": "Strompreis",
+          "netzbezug": "Netzbezug",
+          "einspeisung": "Einspeisung",
+          "solar": "Solarleistung",
+          "akku_laden": "Akku lädt mit",
+          "akku_entladen": "Akku entlädt mit",
+          "grundgebuehr": "Grundgebühr",
+          "tibber_vorschau": "Preisvorschau von Tibber",
+          "vorschau_sensor": "Preisvorschau aus einem Sensor"
+        },
+        "data_description": {
+          "preis": "Der gerade gültige Preis in € oder ct je kWh. Bei festem Tarif reicht ein Zahlen-Helfer.",
+          "netzbezug": "Leistung aus dem Netz in Watt. Ein Zähler, der bei Einspeisung negativ wird, passt auch.",
+          "einspeisung": "Freiwillig.",
+          "solar": "Freiwillig.",
+          "akku_laden": "Freiwillig. Ein Wert, der beim Entladen negativ wird, passt auch.",
+          "akku_entladen": "Freiwillig.",
+          "grundgebuehr": "Freiwillig, nur für die Anzeige im Monat.",
+          "tibber_vorschau": "Nutzt die eingerichtete Tibber-Integration.",
+          "vorschau_sensor": "Freiwillig, zum Beispiel von Nordpool oder EPEX Spot. Die Preisliste muss in den Attributen stehen."
+        }
+      },
+      "reconfigure": {
+        "title": "Messwerte",
+        "data": {
+          "preis": "Strompreis",
+          "netzbezug": "Netzbezug",
+          "einspeisung": "Einspeisung",
+          "solar": "Solarleistung",
+          "akku_laden": "Akku lädt mit",
+          "akku_entladen": "Akku entlädt mit",
+          "grundgebuehr": "Grundgebühr",
+          "tibber_vorschau": "Preisvorschau von Tibber",
+          "vorschau_sensor": "Preisvorschau aus einem Sensor"
+        },
+        "data_description": {
+          "preis": "Der gerade gültige Preis in € oder ct je kWh. Bei festem Tarif reicht ein Zahlen-Helfer.",
+          "netzbezug": "Leistung aus dem Netz in Watt. Ein Zähler, der bei Einspeisung negativ wird, passt auch.",
+          "einspeisung": "Freiwillig.",
+          "solar": "Freiwillig.",
+          "akku_laden": "Freiwillig. Ein Wert, der beim Entladen negativ wird, passt auch.",
+          "akku_entladen": "Freiwillig.",
+          "grundgebuehr": "Freiwillig, nur für die Anzeige im Monat.",
+          "tibber_vorschau": "Nutzt die eingerichtete Tibber-Integration.",
+          "vorschau_sensor": "Freiwillig, zum Beispiel von Nordpool oder EPEX Spot. Die Preisliste muss in den Attributen stehen."
+        }
+      },
+      "akku": {
+        "title": "Akku",
+        "data": {
+          "ladestand": "Ladestand",
+          "kapazitaet": "Nutzbare Kapazität",
+          "reserve": "Bleibt immer drin",
+          "wirkungsgrad": "Wirkungsgrad",
+          "ladeleistung": "Ladeleistung aus dem Netz",
+          "mindestgewinn": "Laden lohnt sich ab"
+        },
+        "data_description": {
+          "ladestand": "Freiwillig. Mit Kapazität und Preisvorschau wird ausgerechnet, ob sich Laden aus dem Netz lohnt.",
+          "kapazitaet": "Von 0 bis 100 Prozent, was wirklich herauskommt.",
+          "wirkungsgrad": "Wie viel von der geladenen Energie wieder herauskommt. Mit allen Verlusten sind 70 bis 85 Prozent üblich.",
+          "mindestgewinn": "So viel muss eine Ladung mindestens sparen."
+        }
+      }
+    },
+    "error": {
+      "nur_eins": "Bitte entweder Tibber oder einen Sensor.",
+      "laden_fehlt": "Bitte auch den Wert fürs Laden angeben.",
+      "beides": "Ladestand und Kapazität bitte beide angeben oder keins."
+    },
+    "abort": {
+      "reconfigure_successful": "Gespeichert.",
+      "single_instance_allowed": "Strom Pixel ist schon eingerichtet."
+    }
+  },
+  "config_subentries": {
+    "geraet": {
+      "entry_type": "Gerät",
+      "initiate_flow": {
+        "user": "Gerät hinzufügen",
+        "reconfigure": "Einstellungen ändern"
+      },
+      "step": {
+        "user": {
+          "title": "Gerät hinzufügen",
+          "data": {
+            "name": "Name",
+            "energie": "Energiezähler"
+          },
+          "data_description": {
+            "energie": "Zähler in kWh, der immer weiter läuft, zum Beispiel vom Shelly."
+          }
+        },
+        "reconfigure": {
+          "title": "Einstellungen ändern",
+          "data": {
+            "name": "Name",
+            "energie": "Energiezähler"
+          },
+          "data_description": {
+            "energie": "Zähler in kWh, der immer weiter läuft, zum Beispiel vom Shelly."
+          }
+        }
+      },
+      "error": {
+        "name": "Bitte einen Namen eingeben.",
+        "gibt_es": "Ein Gerät mit dem Namen gibt es schon.",
+        "zaehler_doppelt": "Der Zähler gehört schon zu einem anderen Gerät."
+      },
+      "abort": {
+        "reconfigure_successful": "Gespeichert."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "akku_aufheben": {
+        "name": "Akku aufheben"
+      }
+    },
+    "sensor": {
+      "verbrauch": {
+        "name": "Verbrauch"
+      },
+      "netzanteil": {
+        "name": "Netzanteil"
+      },
+      "verbrauch_gesamt": {
+        "name": "Verbrauch gesamt"
+      },
+      "netz_energie": {
+        "name": "Netzstrom"
+      },
+      "netz_kosten": {
+        "name": "Netzkosten"
+      },
+      "ungemessen_kosten": {
+        "name": "Kosten ohne eigene Messung"
+      },
+      "monat_kosten": {
+        "name": "Kosten im Monat"
+      },
+      "grundlast": {
+        "name": "Grundlast"
+      },
+      "akku_netzladung": {
+        "name": "Akku lädt aus dem Netz"
+      },
+      "akku_netzladung_energie": {
+        "name": "Akku aus dem Netz geladen"
+      },
+      "akku_netzladung_kosten": {
+        "name": "Akku aus dem Netz Kosten"
+      },
+      "kosten": {
+        "name": "Kosten"
+      },
+      "akku_laden_lohnt": {
+        "name": "Akku laden lohnt sich",
+        "state": {
+          "ja": "Ja",
+          "kaum": "Kaum",
+          "nein": "Nein",
+          "unbekannt": "Unbekannt"
+        }
+      }
+    }
+  },
+  "services": {
+    "guenstigste_zeit": {
+      "name": "Günstigste Zeit",
+      "description": "Sucht den billigsten Beginn für ein Gerät.",
+      "fields": {
+        "dauer_minuten": {
+          "name": "Dauer",
+          "description": "So lange läuft es."
+        },
+        "kwh": {
+          "name": "Verbrauch",
+          "description": "Freiwillig, dann stehen Kosten und Ersparnis dabei."
+        },
+        "fruehestens": {
+          "name": "Frühestens",
+          "description": "Nicht vorher starten."
+        },
+        "spaetestens": {
+          "name": "Spätestens fertig",
+          "description": "Dann muss es fertig sein."
+        }
+      }
+    },
+    "stand_uebernehmen": {
+      "name": "Stand übernehmen",
+      "description": "Führt alte Summen weiter, zum Beispiel aus eigenen Vorlagen.",
+      "fields": {
+        "haus_kwh": {
+          "name": "Verbrauch gesamt",
+          "description": "In kWh."
+        },
+        "netz_kwh": {
+          "name": "Netzstrom",
+          "description": "Direkt verbraucht, in kWh."
+        },
+        "netz_eur": {
+          "name": "Netzkosten",
+          "description": "In Euro."
+        },
+        "akku_kwh": {
+          "name": "Akku aus dem Netz geladen",
+          "description": "In kWh."
+        },
+        "akku_eur": {
+          "name": "Akku aus dem Netz Kosten",
+          "description": "In Euro."
+        },
+        "geraete": {
+          "name": "Geräte",
+          "description": "Je Name: netz (kWh) und eur."
+        },
+        "zum_monat": {
+          "name": "Zählt zum laufenden Monat",
+          "description": "Sonst bleiben die Monatskosten, wie sie sind."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "services": {
+    "guenstigste_zeit": {
+      "service": "mdi:clock-star-four-points-outline"
+    },
+    "stand_uebernehmen": {
+      "service": "mdi:database-import-outline"
+    }
+  }
+}
